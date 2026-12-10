@@ -103,83 +103,102 @@ namespace RUDP.Utilities
 
         internal static (Header header, byte[]? data) RTTA(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier
         )
         {
-            Header header = Header.RTTA(null, uniqueIdentifier);
+            Header header = Header.RTTA(null, sessionId, uniqueIdentifier);
 
             string? signature = SignMessage(header, new byte[0], senderKeys.NSec);
-            header = Header.RTTA(signature, uniqueIdentifier);
+            header = Header.RTTA(signature, sessionId, uniqueIdentifier);
 
             return (header, null);
         }
         internal static (Header header, byte[]? data) RTTB(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier
         )
         {
-            Header header = Header.RTTB(null, uniqueIdentifier);
+            Header header = Header.RTTB(null, sessionId, uniqueIdentifier);
 
             string? signature = SignMessage(header, new byte[0], senderKeys.NSec);
-            header = Header.RTTB(signature, uniqueIdentifier);
+            header = Header.RTTB(signature, sessionId, uniqueIdentifier);
 
             return (header, null);
         }
         internal static (Header header, byte[]? body) ACKNOWLEDGEMENT(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             uint? chunkNumber
         )
         {
-            Header header = Header.ACKNOWLEDGEMENT(null, uniqueIdentifier, chunkNumber);
+            Header header = Header.ACKNOWLEDGEMENT(null, sessionId, uniqueIdentifier, chunkNumber);
 
             string? signature = SignMessage(header, new byte[0], senderKeys.NSec);
-            header = Header.ACKNOWLEDGEMENT(signature, uniqueIdentifier, chunkNumber);
+            header = Header.ACKNOWLEDGEMENT(signature, sessionId, uniqueIdentifier, chunkNumber);
 
             return (header, null);
         }
 
 
+        internal static (Header header, byte[]? data) SESSION_ID_UPDATE(
+            KeyPair senderKeys,
+            byte[] sessionId,
+            uint uniqueIdentifier
+        )
+        {
+            Header header = Header.SESSION_ID_UPDATE(null, sessionId, uniqueIdentifier);
+
+            string? signature = SignMessage(header, new byte[0], senderKeys.NSec);
+            header = Header.SESSION_ID_UPDATE(signature, sessionId, uniqueIdentifier);
+
+            return (header, null);
+        }
         internal static (Header header, byte[]? data) MTU_DISCOVERY(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             int dataSize,
             byte relativeIndex = 0
         )
         {
-            Header header = Header.MTU_DISCOVERY(null, uniqueIdentifier);
+            Header header = Header.MTU_DISCOVERY(null, sessionId, uniqueIdentifier);
             dataSize = dataSize - header.Length;
             byte[] body = Body.MTU_DISCOVERY(senderKeys.NPub.Bech32, dataSize, relativeIndex);
 
             string? signature = SignMessage(header, body, senderKeys.NSec);
-            header = Header.MTU_DISCOVERY(signature, uniqueIdentifier);
+            header = Header.MTU_DISCOVERY(signature, sessionId, uniqueIdentifier);
 
             return (header, body);
         }
         internal static (Header header, byte[]? data) MTU_FOUND(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             ushort dataLenght,
             bool isSigServer
         )
         {
-            Header header = Header.MTU_FOUND(null, uniqueIdentifier);
+            Header header = Header.MTU_FOUND(null, sessionId, uniqueIdentifier);
             byte[] body = Body.MTU_FOUND(senderKeys.NPub.Bech32, dataLenght, isSigServer);
 
             string? signature = SignMessage(header, body, senderKeys.NSec);
-            header = Header.MTU_FOUND(signature, uniqueIdentifier);
+            header = Header.MTU_FOUND(signature, sessionId, uniqueIdentifier);
 
             return (header, body);
         }
         internal static (Header header, byte[]? data) DISCONNECTION(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier
         )
         {
-            Header header = Header.DISCONNECTION(null, uniqueIdentifier);
+            Header header = Header.DISCONNECTION(null, sessionId, uniqueIdentifier);
 
             string? signature = SignMessage(header, new byte[0], senderKeys.NSec);
-            header = Header.DISCONNECTION(signature, uniqueIdentifier);
+            header = Header.DISCONNECTION(signature, sessionId, uniqueIdentifier);
 
             return (header, null);
         }
@@ -187,48 +206,53 @@ namespace RUDP.Utilities
 
         internal static (Header header, byte[]? data) P2P_COORDINATION_REQUEST(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             NPub requestedNPub
         )
         {
-            Header header = Header.P2P_COORDINATION_REQUEST(null, uniqueIdentifier);
+            Header header = Header.P2P_COORDINATION_REQUEST(null, sessionId, uniqueIdentifier);
             byte[] body = Body.P2P_COORDINATION_REQUEST(requestedNPub);
 
             string? signature = SignMessage(header, body, senderKeys.NSec);
-            header = Header.P2P_COORDINATION_REQUEST(signature, uniqueIdentifier);
+            header = Header.P2P_COORDINATION_REQUEST(signature, sessionId, uniqueIdentifier);
 
             return (header, body);
         }
         internal static (Header header, byte[]? data) UNKNOWN_IDENTITY(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             NPub requestedNPub
         )
         {
-            Header header = Header.UNKNOWN_IDENTITY(null, uniqueIdentifier);
+            Header header = Header.UNKNOWN_IDENTITY(null, sessionId, uniqueIdentifier);
             byte[] body = Body.UNKNOWN_IDENTITY(requestedNPub);
 
             string? signature = SignMessage(header, body, senderKeys.NSec);
-            header = Header.UNKNOWN_IDENTITY(signature, uniqueIdentifier);
+            header = Header.UNKNOWN_IDENTITY(signature, sessionId, uniqueIdentifier);
 
             return (header, body);
         }
         internal static (Header header, byte[]? data) P2P_CONNECTION_COORDINATION(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             NPub targetNpub,
             EndPoint? peerEP1, EndPoint? peerEP2, EndPoint? peerEP3
         )
         {
-            Header header = Header.P2P_CONNECTION_COORDINATION(null, uniqueIdentifier);
+            Header header = Header.P2P_CONNECTION_COORDINATION(null, sessionId, uniqueIdentifier);
             byte[] body = Body.P2P_CONNECTION_COORDINATION(targetNpub, peerEP1, peerEP2, peerEP3);
 
             string? signature = SignMessage(header, body, senderKeys.NSec);
-            header = Header.P2P_CONNECTION_COORDINATION(signature, uniqueIdentifier);
+            header = Header.P2P_CONNECTION_COORDINATION(signature, sessionId, uniqueIdentifier);
 
             return (header, body);
         }
-        internal static (Header header, byte[]? data) CONNECTION_POSSIBLE(KeyPair senderKeys)
+        internal static (Header header, byte[]? data) CONNECTION_POSSIBLE(
+            KeyPair senderKeys
+        )
         {
             Header header = Header.CONNECTION_POSSIBLE(null);
             byte[] body = Body.CONNECTION_POSSIBLE(senderKeys.NPub.Bech32);
@@ -242,6 +266,7 @@ namespace RUDP.Utilities
 
         internal static (Header header, byte[]? data) SIGNALING_PROPAGATION(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             NPub peerNPub,
             EndPoint peerEndPoint,
@@ -249,12 +274,12 @@ namespace RUDP.Utilities
             NPub targetNpub
         )
         {
-            Header header = Header.SIGNALING_PROPAGATION(null, uniqueIdentifier);
+            Header header = Header.SIGNALING_PROPAGATION(null, sessionId, uniqueIdentifier);
             byte[] body = Body.SIGNALING_PROPAGATION(peerNPub, peerEndPoint, relativeIndex);
             byte[] encryptedBody = EncryptMessage(body, senderKeys.NSec, targetNpub);
 
             string? signature = SignMessage(header, encryptedBody, senderKeys.NSec);
-            header = Header.SIGNALING_PROPAGATION(signature, uniqueIdentifier);
+            header = Header.SIGNALING_PROPAGATION(signature, sessionId, uniqueIdentifier);
 
             return (header, encryptedBody);
         }
@@ -262,79 +287,112 @@ namespace RUDP.Utilities
 
         internal static (Header header, byte[]? data) CHUNKS_PRESENTATION(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             uint chunkNumber,
             NPub targetNpub
         )
         {
-            Header header = Header.CHUNKS_PRESENTATION(null, uniqueIdentifier, chunkNumber);
+            Header header = Header.CHUNKS_PRESENTATION(null, sessionId, uniqueIdentifier, chunkNumber);
 
             string? signature = SignMessage(header, null, senderKeys.NSec);
-            header = Header.CHUNKS_PRESENTATION(signature, uniqueIdentifier, chunkNumber);
+            header = Header.CHUNKS_PRESENTATION(signature, sessionId, uniqueIdentifier, chunkNumber);
 
             return (header, null);
         }
         internal static (Header header, byte[]? data) DATA(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             uint chunkNumber,
             byte[] rawData,
             NPub targetNpub
         )
         {
-            Header header = Header.DATA(null, uniqueIdentifier, chunkNumber);
+            Header header = Header.DATA(null, sessionId, uniqueIdentifier, chunkNumber);
             byte[] body = EncryptMessage(rawData, senderKeys.NSec, targetNpub);
 
             string? signature = SignMessage(header, body, senderKeys.NSec);
-            header = Header.DATA(signature, uniqueIdentifier, chunkNumber);
+            header = Header.DATA(signature, sessionId, uniqueIdentifier, chunkNumber);
 
             return (header, body);
         }
         internal static (Header header, byte[]? data) STREAM(
             KeyPair senderKeys,
+            byte[] sessionId,
             byte[] rawData,
             NPub targetNpub
         )
         {
-            Header header = Header.STREAM(null);
+            Header header = Header.STREAM(null, sessionId);
             byte[] body = EncryptMessage(rawData, senderKeys.NSec, targetNpub);
 
             string? signature = SignMessage(header, body, senderKeys.NSec);
-            header = Header.STREAM(signature);
+            header = Header.STREAM(signature, sessionId);
 
             return (header, body);
         }
         internal static (Header header, byte[]? data) FILE_PRESENTATION(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             uint chunkNumber,
             byte[] rawData,
             NPub targetNpub
         )
         {
-            Header header = Header.FILE_PRESENTATION(null, uniqueIdentifier, chunkNumber);
+            Header header = Header.FILE_PRESENTATION(null, sessionId, uniqueIdentifier, chunkNumber);
             byte[] body = EncryptMessage(rawData, senderKeys.NSec, targetNpub);
 
             string? signature = SignMessage(header, body, senderKeys.NSec);
-            header = Header.FILE_PRESENTATION(signature, uniqueIdentifier, chunkNumber);
+            header = Header.FILE_PRESENTATION(signature, sessionId, uniqueIdentifier, chunkNumber);
 
             return (header, body);
         }
+        internal static (Header header, byte[]? data) FILE_PRESENTATION_CONFIRM(
+            KeyPair senderKeys,
+            byte[] sessionId,
+            uint uniqueIdentifier,
+            NPub targetNpub
+        )
+        {
+            Header header = Header.FILE_PRESENTATION_CONFIRM(null, sessionId, uniqueIdentifier);
+
+            string? signature = SignMessage(header, null, senderKeys.NSec);
+            header = Header.FILE_PRESENTATION_CONFIRM(signature, sessionId, uniqueIdentifier);
+
+            return (header, null);
+        }
         internal static (Header header, byte[]? data) FILE_CONTENT(
             KeyPair senderKeys,
+            byte[] sessionId,
             uint uniqueIdentifier,
             uint chunkNumber,
             byte[] rawData,
             NPub targetNpub
         )
         {
-            Header header = Header.FILE_CONTENT(null, uniqueIdentifier, chunkNumber);
+            Header header = Header.FILE_CONTENT(null, sessionId, uniqueIdentifier, chunkNumber);
             byte[] body = EncryptMessage(rawData, senderKeys.NSec, targetNpub);
 
             string? signature = SignMessage(header, body, senderKeys.NSec);
-            header = Header.FILE_CONTENT(signature, uniqueIdentifier, chunkNumber);
+            header = Header.FILE_CONTENT(signature, sessionId, uniqueIdentifier, chunkNumber);
 
             return (header, body);
+        }
+        internal static (Header header, byte[]? data) FILE_CONTENT_CONFIRM(
+            KeyPair senderKeys,
+            byte[] sessionId,
+            uint uniqueIdentifier,
+            NPub targetNpub
+        )
+        {
+            Header header = Header.FILE_CONTENT_CONFIRM(null, sessionId, uniqueIdentifier);
+
+            string? signature = SignMessage(header, null, senderKeys.NSec);
+            header = Header.FILE_CONTENT_CONFIRM(signature, sessionId, uniqueIdentifier);
+
+            return (header, null);
         }
     }
 }

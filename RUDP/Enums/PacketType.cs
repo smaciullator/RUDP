@@ -17,6 +17,9 @@
         SIGNALING_PROPAGATION = 12, // Signaling Propagation
         DISCONNECTION = 13, // Disconnect
         FILE_PRESENTATION = 14, // File Presentation
-        FILE_CONTENT = 15, // File
+        FILE_PRESENTATION_CONFIRM = 15, // File Presentation Confirm
+        FILE_CONTENT = 16, // File
+        FILE_CONTENT_CONFIRM = 17, // File Received
+        SESSION_ID_UPDATE = 18, // Update of the Session ID
     }
 }

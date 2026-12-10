@@ -113,8 +113,8 @@
             // splitContainer1.Panel2
             // 
             splitContainer1.Panel2.Controls.Add(btnToggleSocket);
-            splitContainer1.Size = new Size(312, 596);
-            splitContainer1.SplitterDistance = 552;
+            splitContainer1.Size = new Size(862, 679);
+            splitContainer1.SplitterDistance = 635;
             splitContainer1.TabIndex = 0;
             // 
             // splitContainer2
@@ -132,8 +132,8 @@
             // splitContainer2.Panel2
             // 
             splitContainer2.Panel2.Controls.Add(lbMessage);
-            splitContainer2.Size = new Size(312, 552);
-            splitContainer2.SplitterDistance = 514;
+            splitContainer2.Size = new Size(862, 635);
+            splitContainer2.SplitterDistance = 597;
             splitContainer2.TabIndex = 0;
             // 
             // tabs
@@ -145,7 +145,7 @@
             tabs.Location = new Point(0, 0);
             tabs.Name = "tabs";
             tabs.SelectedIndex = 0;
-            tabs.Size = new Size(312, 514);
+            tabs.Size = new Size(862, 597);
             tabs.TabIndex = 0;
             // 
             // tbGenerals
@@ -179,7 +179,7 @@
             tbGenerals.Location = new Point(4, 24);
             tbGenerals.Name = "tbGenerals";
             tbGenerals.Padding = new Padding(3);
-            tbGenerals.Size = new Size(304, 486);
+            tbGenerals.Size = new Size(854, 569);
             tbGenerals.TabIndex = 0;
             tbGenerals.Text = "Generals";
             tbGenerals.UseVisualStyleBackColor = true;
@@ -432,7 +432,7 @@
             tbPeers.Location = new Point(4, 24);
             tbPeers.Name = "tbPeers";
             tbPeers.Padding = new Padding(3);
-            tbPeers.Size = new Size(304, 486);
+            tbPeers.Size = new Size(854, 569);
             tbPeers.TabIndex = 1;
             tbPeers.Text = "Peers Network";
             tbPeers.UseVisualStyleBackColor = true;
@@ -451,7 +451,7 @@
             dgvPeers.Name = "dgvPeers";
             dgvPeers.RowHeadersVisible = false;
             dgvPeers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPeers.Size = new Size(298, 480);
+            dgvPeers.Size = new Size(848, 563);
             dgvPeers.TabIndex = 2;
             dgvPeers.CellContentClick += dgvPeers_CellContentClick;
             // 
@@ -499,7 +499,7 @@
             tbSignalingServers.Controls.Add(dgvSignalingServers);
             tbSignalingServers.Location = new Point(4, 24);
             tbSignalingServers.Name = "tbSignalingServers";
-            tbSignalingServers.Size = new Size(304, 486);
+            tbSignalingServers.Size = new Size(854, 569);
             tbSignalingServers.TabIndex = 2;
             tbSignalingServers.Text = "Signaling Servers";
             tbSignalingServers.UseVisualStyleBackColor = true;
@@ -518,7 +518,7 @@
             dgvSignalingServers.Name = "dgvSignalingServers";
             dgvSignalingServers.RowHeadersVisible = false;
             dgvSignalingServers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvSignalingServers.Size = new Size(304, 486);
+            dgvSignalingServers.Size = new Size(854, 569);
             dgvSignalingServers.TabIndex = 0;
             // 
             // CurrentUploadSpeed
@@ -566,7 +566,7 @@
             btnToggleSocket.FlatStyle = FlatStyle.Popup;
             btnToggleSocket.Location = new Point(0, 0);
             btnToggleSocket.Name = "btnToggleSocket";
-            btnToggleSocket.Size = new Size(312, 40);
+            btnToggleSocket.Size = new Size(862, 40);
             btnToggleSocket.TabIndex = 0;
             btnToggleSocket.Text = "Start";
             btnToggleSocket.UseVisualStyleBackColor = false;
@@ -577,7 +577,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { keysManagerToolStripMenuItem, clientToolStripMenuItem, nostrContactsToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(312, 24);
+            menuStrip1.Size = new Size(862, 24);
             menuStrip1.TabIndex = 1;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -606,12 +606,13 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(312, 620);
+            ClientSize = new Size(862, 703);
             Controls.Add(splitContainer1);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Client";
+            FormClosing += Form1_FormClosing;
             Load += Form1_Load;
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);

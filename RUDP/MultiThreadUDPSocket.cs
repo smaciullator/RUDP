@@ -37,7 +37,7 @@ namespace RUDP
         private byte[]? _heapBuffer { get; set; } = null;
         private int _customPort { get; set; } = 0;
         private int _sendBufferFillStatus { get; set; } = 0;
-        private int _maxConcurrentEndpoints { get; set; } = ushort.MaxValue;
+        private int _maxConcurrentEndpoints { get; set; } = 1500;
         private bool _sendRunning { get; set; } = false;
         private bool _receiveRunning { get; set; } = false;
         private bool _emitRunning { get; set; } = false;
@@ -61,7 +61,7 @@ namespace RUDP
         /// <param name="customPort">Optionally set the port to be used</param>
         public MultiThreadUDPSocket(int customPort = 0)
         {
-            _customPort = Math.Max(1, Math.Min(ushort.MaxValue, customPort));
+            _customPort = Math.Max(ushort.MinValue, Math.Min(ushort.MaxValue, customPort));
             Init();
         }
         private void Init()
@@ -152,17 +152,22 @@ namespace RUDP
             try
             {
                 _token.Cancel();
+
                 if (udp is not null)
                     udp.Shutdown(SocketShutdown.Both);
-            }
-            finally
-            {
+
                 if (udp is not null)
                 {
                     udp.Close();
                     udp.Dispose();
                 }
-
+            }
+            catch (Exception ex)
+            {
+                OnException?.Invoke(ex);
+            }
+            finally
+            {
                 udp = null;
                 _receivedData.Clear();
                 _heapBuffer = null;
@@ -305,7 +310,7 @@ namespace RUDP
                             if (udp is null)
                                 break;
 
-                            if (!_sendQueue.TryDequeue(out pkt))
+                            if (!_sendQueue.TryDequeue(out pkt) || !_epsRates.TryGetValue(pkt.EP, out Rates? epRates) || epRates is null)
                             {
                                 ThreadUtilities.PauseThread(100);
                                 continue;
@@ -313,9 +318,9 @@ namespace RUDP
 
                             if (
                                 // If this endpoint has a congestion window setted and has reached or surpassed the amount of sendable data
-                                (_epsMaxCongestionWindow.TryGetValue(pkt.EP, out double cw) && cw > 0 && _epsRates[pkt.EP].SentBytesPerSecond + pkt.Data.Length >= cw)
+                                (_epsMaxCongestionWindow.TryGetValue(pkt.EP, out double cw) && cw > 0 && epRates.SentBytesPerSecond + pkt.Data.Length >= cw)
                                 // Or if the max upload speed for this endpoint has been reached
-                                || (_epsMaxUploadSpeed.TryGetValue(pkt.EP, out double mus) && mus > 0 && _epsRates[pkt.EP].SentBytesPerSecond + pkt.Data.Length >= mus)
+                                || (_epsMaxUploadSpeed.TryGetValue(pkt.EP, out double mus) && mus > 0 && epRates.SentBytesPerSecond + pkt.Data.Length >= mus)
                             )
                             {
                                 // The packet simply gets rescheduled
@@ -332,8 +337,8 @@ namespace RUDP
                             bytesSent = udp.SendTo(pkt.Data, pkt.Data.Length, SocketFlags.None, pkt.EP);
 
                             _sendBufferFillStatus -= bytesSent;
-                            _epsRates[pkt.EP].SentBytesPerSecond += bytesSent;
-                            _epsRates[pkt.EP].SentPacketsPerSecond += 1;
+                            epRates.SentBytesPerSecond += bytesSent;
+                            epRates.SentPacketsPerSecond += 1;
 
                             pkt.Dispose();
                         }
@@ -363,7 +368,7 @@ namespace RUDP
                     _receiveRunning = true;
                     EndPoint? receivedFrom = new IPEndPoint(IPAddress.Any, 0);
                     int receivedBytes = 0;
-                    _heapBuffer = GC.AllocateArray<byte>(length: 1500, pinned: true);
+                    _heapBuffer = GC.AllocateArray<byte>(length: 2048, pinned: true);
                     while (!_token.IsCancellationRequested)
                         try
                         {

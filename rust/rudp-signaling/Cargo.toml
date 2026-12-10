@@ -1,0 +1,11 @@
+[package]
+name = "rudp-signaling"
+description = "RUDP v2 signaling: session endpoint condivisa, client, server federato, connettore peer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rudp-core = { path = "../rudp-core" }
+rand = "0.8"

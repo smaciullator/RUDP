@@ -2,7 +2,9 @@
 using RUDP.Keys;
 using RUDP.Utilities;
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Net;
+using System.Security.Cryptography;
 
 namespace RUDP.Models
 {
@@ -25,6 +27,10 @@ namespace RUDP.Models
         /// Define the maximum size of a single UDP packet
         /// </summary>
         public ushort MTUSize { get; private set; } = 1500;
+        internal byte[] MySessionId { get; private set; } = new byte[4];
+        internal long MySessionTimestamp { get; set; } = 0;
+        internal byte[] PeerSessionId { get; private set; } = new byte[4];
+        internal long PeerSessionTimestamp { get; set; } = 0;
         /// <summary>
         /// Used by Signaling Server to determine the relative index of a peer endpoint, relative to it's public 3 endpoints system
         /// </summary>
@@ -255,7 +261,7 @@ namespace RUDP.Models
 
         internal EPInfo SetMTUSize(ushort mtuSizeValue)
         {
-            MTUSize = Convert.ToUInt16(Math.Max(Convert.ToUInt16(65), mtuSizeValue));
+            MTUSize = Convert.ToUInt16(Math.Max(Convert.ToUInt16(133), mtuSizeValue));
             CW.MinSafeBandWidth = Convert.ToDouble(MTUSize);
             return this;
         }
@@ -295,6 +301,39 @@ namespace RUDP.Models
             if (SendNumeration == uint.MaxValue)
                 SendNumeration = uint.MinValue;
             return ++SendNumeration;
+        }
+
+
+        internal byte[] GetMySessionId(long _timeoutSeconds)
+        {
+            if (MySessionTimestamp <= 0 || TimeSpan.FromSeconds(_timeoutSeconds).Ticks >= Stopwatch.GetTimestamp() - MySessionTimestamp)
+            {
+                MySessionId = NewSessionId();
+                MySessionTimestamp = Stopwatch.GetTimestamp();
+            }
+
+            return MySessionId;
+        }
+        internal EPInfo UpdatePeerSessionId(byte[] newPeerSessionId)
+        {
+            PeerSessionId = newPeerSessionId;
+            PeerSessionTimestamp = Stopwatch.GetTimestamp();
+            return this;
+        }
+        internal bool PeerSessionIdIsValid(byte[] peerSessionId)
+        {
+            if (PeerSessionId.Length != peerSessionId.Length)
+                return false;
+            for (int i = 0; i < PeerSessionId.Length; i++)
+                if (PeerSessionId[i] != peerSessionId[i])
+                    return false;
+            return true;
+        }
+        private byte[] NewSessionId()
+        {
+            byte[] id = new byte[4];
+            RandomNumberGenerator.Fill(id);
+            return id;
         }
 
 

@@ -1,0 +1,15 @@
+[package]
+name = "rudp-client"
+description = "Client console RUDP v2 (identita' npub, signaling, invio dati e file)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rudp-client"
+path = "src/main.rs"
+
+[dependencies]
+rudp-core = { path = "../rudp-core" }
+rudp-signaling = { path = "../rudp-signaling" }

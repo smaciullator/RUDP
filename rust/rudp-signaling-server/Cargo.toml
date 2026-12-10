@@ -1,0 +1,15 @@
+[package]
+name = "rudp-signaling-server"
+description = "Signaling server RUDP v2 (inbox di envelope, federazione in whitelist)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rudp-signaling-server"
+path = "src/main.rs"
+
+[dependencies]
+rudp-core = { path = "../rudp-core" }
+rudp-signaling = { path = "../rudp-signaling" }

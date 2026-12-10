@@ -1,0 +1,1 @@
+Questo progetto è per un protocollo di trasmissione dati P2P basato su UDP (da cui il nome Reliable UDP) dove l'identità di ogni peer è una chiave asimmetrica e le connessioni sono fatte tramite udp hole punching usando dei server di segnalazione
