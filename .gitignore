@@ -29,3 +29,10 @@ Thumbs.db
 */Properties/*
 */.config/*
 
+
+# deploy: segreti locali
+.env
+
+# deploy: artefatti e segreti
+deploy/RUDP/.env
+deploy/RUDP/SignalingService/

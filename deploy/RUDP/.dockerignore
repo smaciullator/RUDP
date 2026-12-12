@@ -1,0 +1,3 @@
+# il segreto non deve finire in nessuno strato dell'immagine
+.env
+.env.*

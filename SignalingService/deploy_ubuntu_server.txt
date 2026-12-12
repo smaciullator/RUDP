@@ -3,7 +3,10 @@
 2- ELIMINA APPSETTINGS.JSON
 
 
-scp -r "D:\Emanuele\Progetti\RUDP\SignalingService\bin\Release\net8.0\publish\win-x64\*" smaciullator@192.168.1.184:~/RUDP/SignalingServer/app/
+/* Ubuntu Server Chiani */
+scp -r "D:\Emanuele\Progetti\RUDP\SignalingService\bin\Release\net8.0\publish\win-x64\*" smaciullator@192.168.1.184:~/RUDP/SignalingService/
+/* Ubuntu Server KVBO */
+scp -r "D:\Emanuele\Progetti\RUDP\SignalingService\bin\Release\net8.0\publish\win-x64\*" root@5.9.142.231:~/RUDP/SignalingService/
 
 ON UBUNTU
-sudo docker compose stop rudp_signaling_server && sudo docker compose build rudp_signaling_server && sudo docker compose up -d rudp_signaling_server
+sudo docker compose stop rudp_signaling_service && sudo docker compose build rudp_signaling_service && sudo docker compose up -d rudp_signaling_service

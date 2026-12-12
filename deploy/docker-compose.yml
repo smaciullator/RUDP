@@ -1,0 +1,49 @@
+# RUDP v2 — signaling server in Docker (Ubuntu)
+#
+# Struttura attesa accanto a questo file:
+#   docker-compose.yml
+#   RUDP/Dockerfile
+#   RUDP/.env                 <- copiato da RUDP/.env.example
+#   RUDP/SignalingService/    <- publish linux-x64 di SignalingService
+#
+#   cp RUDP/.env.example RUDP/.env   # poi editare
+#   docker compose up -d --build
+#   docker compose logs -f rudp_signaling_server
+
+services:
+  rudp_signaling_server:
+    build:
+      context: ./RUDP
+      dockerfile: Dockerfile
+    image: rudp-signaling:local
+    container_name: rudp_signaling_server
+    restart: unless-stopped
+
+    # Rete host: il socket UDP vede l'indirizzo sorgente reale del peer (serve al PROBE) e non
+    # dipende dai timeout di conntrack sulle mappature UDP pubblicate.
+    network_mode: host
+
+    # Alternativa isolata: togliere network_mode e usare
+    # ports:
+    #   - "40001:40001/udp"
+
+    env_file:
+      - ./RUDP/.env
+    environment:
+      # identita' persistente: senza, l'npub cambia a ogni ricreazione del container
+      IdentityFile: /app/data/identity.nsec
+
+    volumes:
+      - signaling-identity:/app/data
+
+    security_opt:
+      - no-new-privileges:true
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  signaling-identity:
